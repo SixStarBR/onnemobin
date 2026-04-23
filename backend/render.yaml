@@ -1,0 +1,24 @@
+# render.yaml — Configuração do Render
+services:
+  - type: web
+    name: onne-mobin-api
+    env: node
+    buildCommand: npm install
+    startCommand: npm start
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: DATABASE_URL
+        fromDatabase:
+          name: onne-mobin-db
+          property: connectionString
+      - key: JWT_SECRET
+        generateValue: true
+      - key: PORT
+        value: 10000
+
+databases:
+  - name: onne-mobin-db
+    databaseName: onne_mobin
+    user: onne_mobin
+    plan: free

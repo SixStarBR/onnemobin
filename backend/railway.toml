@@ -1,0 +1,11 @@
+# railway.toml — Configuração do Railway para o backend
+[build]
+builder = "NIXPACKS"
+
+[deploy]
+startCommand = "npm start"
+restartPolicyType = "ON_FAILURE"
+restartPolicyMaxRetries = 3
+
+[[services]]
+name = "onne-mobin-api"
